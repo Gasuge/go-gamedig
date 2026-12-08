@@ -1,3 +1,3 @@
 module github.com/Gasuge/go-gamedig
 
-go 1.23
+go 1.27

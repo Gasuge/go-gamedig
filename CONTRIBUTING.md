@@ -4,7 +4,7 @@ Thank you for your interest in contributing to **go-gamedig**!
 
 ## Development Requirements
 
-- Go **1.23+**
+- Go **1.27+**
 - Standard Go tooling (`gofmt`, `go vet`, `go test`)
 - No external runtime or build dependencies are allowed in `go.mod` — this repository intentionally stays **pure Go stdlib only**.
 

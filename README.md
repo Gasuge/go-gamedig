@@ -30,7 +30,7 @@
 
 ## Features
 
-- **Zero external dependencies** — built exclusively on the Go 1.23+ standard library (`net`, `encoding/binary`, `compress/bzip2`, `net/http`, `context`, `log/slog`).
+- **Zero external dependencies** — built exclusively on the Go 1.27+ standard library (`net`, `encoding/binary`, `compress/bzip2`, `net/http`, `context`, `log/slog`).
 - **300+ supported games & services** — Counter-Strike 2, Team Fortress 2, Minecraft (Java, Bedrock, SRV, GameSpy3), Rust, FiveM, Ark: Survival Evolved, Palworld, Terraria, TeamSpeak 3, Mumble, Discord Widgets, Battlefield, Quake, Unreal 2, SA-MP, and [many more](GAMES.md).
 - **25+ wire protocols** — Valve A2S (with challenge retries, split-packet assembly, bzip2 decompression, and GoldSrc support), Minecraft SLP & RakNet, GameSpy 1/2/3, Quake 1/2/3, Unreal 2, ASE, FiveM, SA-MP/VC-MP/open.mp, Frostbite, Doom 3, TeamSpeak 3 ServerQuery, Mumble Ping, and HTTP REST protocols.
 - **Unified JSON-friendly schema** — every protocol normalizes into a consistent `QueryResult` struct (`name`, `map`, `password`, `maxplayers`, `numplayers`, `players`, `bots`, `connect`, `ping`, `version`, `gamePort`, `raw`).
