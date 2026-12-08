@@ -34,11 +34,11 @@ func TestUDPExchangeAndMultiPacket(t *testing.T) {
 			if err != nil {
 				return
 			}
-			msg := string(buf[:n])
-			if msg == "PING1" {
+			switch string(buf[:n]) {
+			case "PING1":
 				_, _ = pc.WriteTo([]byte("PART1"), addr)
 				_, _ = pc.WriteTo([]byte("PART2"), addr)
-			} else if msg == "PING2" {
+			case "PING2":
 				_, _ = pc.WriteTo([]byte("PONG2"), addr)
 			}
 		}
