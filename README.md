@@ -23,6 +23,9 @@
   Inspired by <a href="https://github.com/gamedig/node-gamedig">node-gamedig</a> and <a href="https://github.com/gamedig/rust-gamedig">rust-gamedig</a> — rebuilt from the ground up in idiomatic Go.
 </p>
 
+> [!NOTE]
+> **go-gamedig** is an independent, community-maintained Go port inspired by [node-gamedig](https://github.com/gamedig/node-gamedig) and [rust-gamedig](https://github.com/gamedig/rust-gamedig). It is not officially affiliated with the GameDig organization.
+
 ---
 
 ## Features
