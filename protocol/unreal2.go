@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"strings"
-	"time"
 
 	"github.com/Gasuge/go-gamedig/internal/binreader"
 	"github.com/Gasuge/go-gamedig/internal/netutil"
@@ -248,5 +247,3 @@ func readUnrealString(r *binreader.Reader, stripColor bool) string {
 	}
 	return out
 }
-
-var _ = time.Millisecond

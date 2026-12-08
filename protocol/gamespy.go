@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/binary"
-	"errors"
 	"fmt"
 	"sort"
 	"strconv"
@@ -673,5 +672,3 @@ func asInt(v any) (int, bool) {
 		return 0, false
 	}
 }
-
-var _ = errors.New

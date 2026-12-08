@@ -8,6 +8,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -286,11 +287,8 @@ func TestBattlefieldAndTeamSpeak3TCP(t *testing.T) {
 
 	tsProto, _ := Get("teamspeak3")
 	tsReq := testReq(9987)
-	tsReq.Extra = map[string]string{
-		"queryPort": string(rune(0)),
-	}
 	tsPort := tsLn.Addr().(*net.TCPAddr).Port
-	tsReq.Extra = map[string]string{"queryPort": itoa(tsPort)}
+	tsReq.Extra = map[string]string{"queryPort": strconv.Itoa(tsPort)}
 	tsRes, err := tsProto.Query(context.Background(), tsReq)
 	if err != nil || tsRes.Name != "My TS3 Server" || !tsRes.Password || len(tsRes.Players) != 1 || tsRes.Players[0].Name != "Admin User" {
 		t.Fatalf("teamspeak3 failed: res=%+v err=%v", tsRes, err)
@@ -397,18 +395,4 @@ func TestDoom3MumbleAndHTTPProtocols(t *testing.T) {
 	if err != nil || dRes.Name != "GameDig Community" || dRes.Connect != "https://discord.gg/example" || len(dRes.Players) != 1 {
 		t.Fatalf("discord failed: res=%+v err=%v", dRes, err)
 	}
-}
-
-func itoa(n int) string {
-	if n == 0 {
-		return "0"
-	}
-	var buf [20]byte
-	i := len(buf)
-	for n > 0 {
-		i--
-		buf[i] = byte('0' + n%10)
-		n /= 10
-	}
-	return string(buf[i:])
 }

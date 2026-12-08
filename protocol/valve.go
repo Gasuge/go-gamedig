@@ -465,25 +465,11 @@ func (st *valveState) queryRules(ctx context.Context, res *Result) error {
 
 func (st *valveState) cleanup(res *Result) {
 	rawPlayers, _ := res.Raw["players"].([]Player)
-	numBots, _ := res.Raw["numbots"].(int)
-
-	botCount := numBots
-	for _, p := range rawPlayers {
-		if botCount > 0 && p.Time != nil && *p.Time > 0 && int(*p.Time) == 0 {
-			// Fallback handled below; Valve servers normally include bots at the tail.
-		}
-		_ = p
-	}
+	botCount, _ := res.Raw["numbots"].(int)
 
 	// Separate real players and bots following node-gamedig's reconciliation rules.
 	if len(rawPlayers) > 0 {
-		for _, p := range rawPlayers {
-			if p.Name == "" && res.NumPlayers > 0 {
-				res.Players = append(res.Players, p)
-				continue
-			}
-			res.Players = append(res.Players, p)
-		}
+		res.Players = append(res.Players, rawPlayers...)
 		// Move trailing botCount entries to Bots if the server reported bots.
 		if botCount > 0 && len(res.Players) >= botCount {
 			split := len(res.Players) - botCount

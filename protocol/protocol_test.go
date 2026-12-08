@@ -6,11 +6,7 @@ import (
 	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
-	"io"
 	"net"
-	"net/http"
-	"net/http/httptest"
-	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -449,8 +445,3 @@ func TestGameSpy123Protocols(t *testing.T) {
 		t.Fatalf("unexpected gamespy3 result: %+v", r3)
 	}
 }
-
-var _ = io.EOF
-var _ = httptest.NewServer
-var _ = http.StatusOK
-var _ = strconv.Itoa

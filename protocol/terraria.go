@@ -40,21 +40,6 @@ func (p *TerrariaProtocol) Query(ctx context.Context, req *Request) (*Result, er
 		params.Set("token", tok)
 	}
 
-	var payload struct {
-		Status      string `json:"status"`
-		Name        string `json:"name"`
-		Port        uint16 `json:"port"`
-		PlayerCount int    `json:"playercount"`
-		MaxPlayers  int    `json:"maxplayers"`
-		World       string `json:"world"`
-		ServerVer   string `json:"serverversion"`
-		Password    bool   `json:"serverpassword"`
-		Players     []struct {
-			Nickname string `json:"nickname"`
-			Team     int    `json:"team"`
-		} `json:"players"`
-	}
-
 	var rawMap map[string]any
 	endpoint := baseURL + "/v2/server/status?" + params.Encode()
 
@@ -99,6 +84,5 @@ func (p *TerrariaProtocol) Query(ctx context.Context, req *Request) (*Result, er
 			res.Players = append(res.Players, pl)
 		}
 	}
-	_ = payload
 	return res, nil
 }

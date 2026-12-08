@@ -1,7 +1,7 @@
 BINARY := gamedig
 BIN_DIR := bin
 
-.PHONY: all build test vet fmt install clean
+.PHONY: all build test vet lint fmt install clean
 
 all: vet test build
 
@@ -14,6 +14,9 @@ test:
 
 vet:
 	go vet ./...
+
+lint:
+	golangci-lint run ./...
 
 fmt:
 	gofmt -s -w .
