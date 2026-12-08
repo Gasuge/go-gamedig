@@ -11,8 +11,8 @@
   <a href="https://pkg.go.dev/github.com/Gasuge/go-gamedig">
     <img src="https://pkg.go.dev/badge/github.com/Gasuge/go-gamedig.svg" alt="Go Reference">
   </a>
-  <a href="https://goreportcard.com/report/github.com/Gasuge/go-gamedig">
-    <img src="https://goreportcard.com/badge/github.com/Gasuge/go-gamedig" alt="Go Report Card">
+  <a href="go.mod">
+    <img src="https://img.shields.io/github/go-mod/go-version/Gasuge/go-gamedig" alt="Go Version">
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License">
